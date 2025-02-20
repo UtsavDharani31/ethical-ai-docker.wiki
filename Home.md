@@ -91,20 +91,46 @@ print("Data Loaded successfully! 🎉")
 ```python
 from sklearn.tree import DecisionTreeClassifier
 
-model = DecisionTreeClassifier()
-model.fit(X, y)
+# 🟥 Print a confirmation message
+print("Library imported successfully! 🎉")
 ```
 
-#### Explore bias:
 ```python
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+# 🟥 Print a confirmation message
+print("Model train successfully! 🎉")
+```
+
+#### 🟥 Checking for Bias in AI:
+
+```python
+from collections import Counter
+
+# 🟥 Print a confirmation message
+print("Model train successfully! 🎉")
+```
+
+```python
+
 predictions = model.predict(X)
 accuracy = (predictions == y).mean()
+class_counts = Counter(predictions)
+
 print(f"Model accuracy: {accuracy:.2f}")
+print("Prediction count per class:", class_counts)
+
+# If one class has significantly more predictions, there might be bias!
+
+# 🟥 Print a confirmation message
+print("You have completed task successfully! 🎉")
 ```
 
 ### 5. What Happened?
 - The model was trained, and we checked its accuracy.
 - This is a basic example, but it highlights how AI can be evaluated for fairness.
+- 🟥 We also checked if the model is biased by looking at class predictions.
 - In real-world scenarios, we need to ensure that models are tested for biases and work equally well for all groups.
 
 ## 📚 Next Steps
