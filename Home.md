@@ -58,20 +58,20 @@ y_example = [0, 0, 1, 1]  # 0 = Cat, 1 = Dog
 # Training a simple model
 from sklearn.tree import DecisionTreeClassifier
 
-model_example = DecisionTreeClassifier()
-model_example.fit(X_example, y_example)
+model_example = DecisionTreeClassifier() # Creating a Decision Tree Classifier model
+model_example.fit(X_example, y_example) # Training the model using the example dataset
 
 # Let's test if it can predict a new animal!
-new_animal = [[50, 20]]  # A medium-sized animal
-prediction = model_example.predict(new_animal)
-print("Prediction (0=Cat, 1=Dog):", prediction[0])
+new_animal = [[50, 20]]  # Defining a new test sample representing a medium-sized animal
+prediction = model_example.predict(new_animal) # Making a prediction using the trained model
+print("Prediction (0=Cat, 1=Dog):", prediction[0]) # Printing the predicted class (0 = Cat, 1 = Dog)
 ```
 
 #### 🟥 Now perform on real task which we mentioned previously!
 
 #### Load a dataset:
 ```python
-from sklearn import datasets
+from sklearn import datasets # Importing datasets module from scikit-learn
 
 # 🟥 Print a confirmation message
 print("Library imported successfully! 🎉")
@@ -79,7 +79,9 @@ print("Library imported successfully! 🎉")
 
 #### Load a dataset:
 ```python
-iris = datasets.load_iris()
+iris = datasets.load_iris() # Loading the Iris dataset (a well-known dataset for classification tasks)
+
+# Extracting features (flower measurements) and target labels (flower types)
 X = iris.data
 y = iris.target
 
@@ -89,15 +91,15 @@ print("Data Loaded successfully! 🎉")
 
 #### Train a simple model:
 ```python
-from sklearn.tree import DecisionTreeClassifier
+from sklearn.tree import DecisionTreeClassifier # Importing the DecisionTreeClassifier from scikit-learn,  
 
 # 🟥 Print a confirmation message
 print("Library imported successfully! 🎉")
 ```
 
 ```python
-model = DecisionTreeClassifier()
-model.fit(X, y)
+model = DecisionTreeClassifier() # Creating a Decision Tree Classifier model
+model.fit(X, y) # Training the model using the Iris dataset
 
 # 🟥 Print a confirmation message
 print("Model train successfully! 🎉")
@@ -106,7 +108,7 @@ print("Model train successfully! 🎉")
 #### 🟥 Checking for Bias in AI:
 
 ```python
-from collections import Counter
+from collections import Counter # Importing Counter to count occurrences of predicted classes
 
 # 🟥 Print a confirmation message
 print("Model train successfully! 🎉")
@@ -114,12 +116,12 @@ print("Model train successfully! 🎉")
 
 ```python
 
-predictions = model.predict(X)
-accuracy = (predictions == y).mean()
-class_counts = Counter(predictions)
+predictions = model.predict(X) # Using the trained model to predict on the same dataset
+accuracy = (predictions == y).mean() # Calculating the model's accuracy by comparing predictions with actual labels
+class_counts = Counter(predictions) # Counting how many times each class was predicted
 
-print(f"Model accuracy: {accuracy:.2f}")
-print("Prediction count per class:", class_counts)
+print(f"Model accuracy: {accuracy:.2f}") # Printing the model's accuracy score
+print("Prediction count per class:", class_counts) # Printing the number of predictions for each class to check for bias
 
 # If one class has significantly more predictions, there might be bias!
 
