@@ -10,6 +10,8 @@ Welcome to the workshop! In this session, we’ll explore Ethical AI and the fut
 - Learn about the importance of Ethical AI.
 - Understand the future trends of AI and their potential impacts.
 - Explore some hands-on examples of ethical challenges in AI and how to address them.
+- 🟥 Explore bias in AI and check if our model is fair.
+- 🟥 Interactively test AI predictions with custom inputs!
 
 ## 📝 Step-by-Step Guide
 
@@ -37,18 +39,52 @@ Let’s dive into a simple example of how bias can emerge in AI and how we can m
 
 #### Steps:
 
+- 🟥 Remove this libraries installation part because we use docker!
+
 #### Install the necessary libraries:
 ```bash
 pip install scikit-learn
 ```
 
+#### 🟥 Understanding Machine Learning with a Simple Example
+```python
+# Machine learning is about training a computer to recognize patterns.
+# In this example, we will train a computer to recognize different types of animals.
+
+# Features: [Height (cm), Weight (kg)]
+X_example = [[30, 5], [25, 4], [70, 30], [60, 25]]  # Two small animals, two big animals
+y_example = [0, 0, 1, 1]  # 0 = Cat, 1 = Dog
+
+# Training a simple model
+from sklearn.tree import DecisionTreeClassifier
+
+model_example = DecisionTreeClassifier()
+model_example.fit(X_example, y_example)
+
+# Let's test if it can predict a new animal!
+new_animal = [[50, 20]]  # A medium-sized animal
+prediction = model_example.predict(new_animal)
+print("Prediction (0=Cat, 1=Dog):", prediction[0])
+```
+
+#### 🟥 Now perform on real task which we mentioned previously!
+
 #### Load a dataset:
 ```python
 from sklearn import datasets
 
+# 🟥 Print a confirmation message
+print("Library imported successfully! 🎉")
+```
+
+#### Load a dataset:
+```python
 iris = datasets.load_iris()
 X = iris.data
 y = iris.target
+
+# 🟥 Print a confirmation message
+print("Data Loaded successfully! 🎉")
 ```
 
 #### Train a simple model:
