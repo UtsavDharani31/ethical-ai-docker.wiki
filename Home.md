@@ -11,7 +11,6 @@ Welcome to the workshop! In this session, we’ll explore Ethical AI and the fut
 - Understand the future trends of AI and their potential impacts.
 - Explore some hands-on examples of ethical challenges in AI and how to address them.
 - 🟥 Explore bias in AI and check if our model is fair.
-- 🟥 Interactively test AI predictions with custom inputs!
 
 ## 📝 Step-by-Step Guide
 
